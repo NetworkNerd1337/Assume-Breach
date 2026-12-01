@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-12-01T08:16:12.000+0000",
+  "rule": {
+    "level": 5,
+    "description": "sshd: Attempt to login using a non-existent user",
+    "id": "5710",
+    "groups": ["syslog", "sshd", "invalid_login", "authentication_failed"],
+    "mitre": {
+      "id": ["T1110.001"],
+      "tactic": ["Credential Access"],
+      "technique": ["Brute Force: Password Guessing"]
+    }
+  },
+  "agent": {
+    "id": "001",
+    "name": "victim"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "srcip": "10.20.0.9",
+    "srcuser": "nosuchuser",
+    "srcport": "60112"
+  },
+  "full_log": "Dec  1 08:16:12 victim sshd[4202]: Invalid user nosuchuser from 10.20.0.9 port 60112",
+  "location": "/var/log/auth.log",
+  "decoder": {
+    "name": "sshd"
+  }
+}
+{
+  "timestamp": "2026-12-01T08:16:30.000+0000",
+  "rule": {
+    "level": 10,
+    "description": "sshd: brute force trying to get access to the system.",
+    "id": "5712",
+    "frequency": 8,
+    "groups": ["syslog", "sshd", "authentication_failed"],
+    "mitre": {
+      "id": ["T1110"],
+      "tactic": ["Credential Access"],
+      "technique": ["Brute Force"]
+    }
+  },
+  "agent": {
+    "id": "001",
+    "name": "victim"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "srcip": "10.20.0.9",
+    "srcuser": "nosuchuser"
+  },
+  "full_log": "Dec  1 08:16:30 victim sshd[4208]: Invalid user nosuchuser from 10.20.0.9 port 60118",
+  "location": "/var/log/auth.log",
+  "decoder": {
+    "name": "sshd"
+  }
+}
+{
+  "timestamp": "2026-12-01T08:17:44.000+0000",
+  "rule": {
+    "level": 5,
+    "description": "File added to the system.",
+    "id": "554",
+    "groups": ["syscheck"],
+    "mitre": {
+      "id": ["T1543.002"],
+      "tactic": ["Persistence"],
+      "technique": ["Systemd Service"]
+    }
+  },
+  "agent": {
+    "id": "001",
+    "name": "victim"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "data": {
+    "path": "/etc/systemd/system/art-systemd-service.service"
+  },
+  "full_log": "File '/etc/systemd/system/art-systemd-service.service' added",
+  "location": "syscheck",
+  "decoder": {
+    "name": "syscheck_new_entry"
+  }
+}

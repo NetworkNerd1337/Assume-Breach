@@ -1,0 +1,33 @@
+title: Multiple Failed SSH Logins From One Source (Possible Brute Force)
+id: 38454d55-18fe-4dc6-87c0-b6cf712191a6
+status: test
+description: >
+    Detects five or more failed SSH logins from the same source IP within
+    five minutes, by counting the events matched by the Failed SSH Login
+    rule (fbfd281e-6112-4971-b7cb-591bfd0ff5a7, in
+    sigma-failed-ssh-login.yml). The built-in Wazuh rule 5712 does the
+    same thing at a threshold of eight failures in two minutes; this
+    rule is the tuned, lower-threshold version. Note: the OpenSearch
+    backend cannot convert correlation rules, so this rule has no
+    Lucene form — its deployable form is the native Wazuh rule 100001
+    in wazuh/local_rules.xml, which is the same logic written as a
+    frequency rule. Test it live in Lab 04, step 5.
+author: Ryan Thomas Huff
+date: 2026/12/01
+references:
+    - https://attack.mitre.org/techniques/T1110/
+correlation:
+    type: event_count
+    rules:
+        - fbfd281e-6112-4971-b7cb-591bfd0ff5a7
+    group-by:
+        - srcip
+    timespan: 5m
+    condition:
+        gte: 5
+falsepositives:
+    - A user or a script retrying a login with a stale or wrong password.
+level: medium
+tags:
+    - attack.credential-access
+    - attack.t1110

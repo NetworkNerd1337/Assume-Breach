@@ -1,0 +1,23 @@
+title: Failed SSH Login
+id: fbfd281e-6112-4971-b7cb-591bfd0ff5a7
+status: test
+description: Detects a single failed SSH password login on a Linux host. One failure is usually a mistyped password; this rule is the building block that the brute-force correlation in sigma-multiple-failed-ssh-logins.yml counts. The filter excludes the lab's own management host — replace 10.20.0.5 with your jump host's address before deploying this rule anywhere real.
+author: Ryan Thomas Huff
+date: 2026/12/01
+references:
+    - https://attack.mitre.org/techniques/T1110/
+logsource:
+    product: linux
+    service: auth
+detection:
+    selection:
+        full_log|contains: 'Failed password'
+    filter_legitimate_host:
+        srcip: '10.20.0.5'
+    condition: selection and not filter_legitimate_host
+falsepositives:
+    - Users mistyping passwords, especially after a password change.
+level: low
+tags:
+    - attack.credential-access
+    - attack.t1110

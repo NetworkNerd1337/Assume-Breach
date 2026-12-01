@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Wazuh lab runtime (never commit a running stack)
+wazuh-docker/
+*.pem
+*.key
+labs/00-setup/keys/
+wazuh_api_credentials
+api.yaml
+
+# Lab runtime data
+data/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db

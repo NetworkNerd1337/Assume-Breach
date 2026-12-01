@@ -1,0 +1,22 @@
+title: New Systemd Service Unit Created
+id: 23acb709-df39-4c3f-802e-ef5c7d814c2f
+status: test
+description: Detects the creation of a new systemd service unit file under /etc/systemd/system. Attackers use systemd services for persistence (MITRE ATT&CK T1543.002); the Atomic Red Team test T1543.002 creates art-systemd-service.service in exactly this location. In Wazuh, file creation under a watched path is reported by file integrity monitoring (built-in rule 554), so this rule's native equivalent is a child of rule 554 — see wazuh/local_rules.xml.
+author: Ryan Thomas Huff
+date: 2026/12/01
+references:
+    - https://attack.mitre.org/techniques/T1543/002/
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|startswith: '/etc/systemd/system/'
+        TargetFilename|endswith: '.service'
+    condition: selection
+falsepositives:
+    - Legitimate software installation or system administration that creates a service unit.
+level: high
+tags:
+    - attack.persistence
+    - attack.t1543.002
