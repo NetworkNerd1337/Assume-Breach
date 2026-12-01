@@ -1,0 +1,21 @@
+title: Sudo Execution of cat on /etc/shadow
+id: 7eb80c1c-33e5-433a-8e18-614faa5c2618
+status: test
+description: Detects a sudo invocation of cat against /etc/shadow on a Linux host. Reading the shadow file is the first step of local credential dumping (MITRE ATT&CK T1003.008) — the Atomic Red Team test T1003.008-2 does exactly this.
+author: Ryan Thomas Huff
+date: 2026/12/01
+references:
+    - https://attack.mitre.org/techniques/T1003/008/
+logsource:
+    product: linux
+    service: auth
+detection:
+    selection:
+        full_log|contains: 'COMMAND=/usr/bin/cat /etc/shadow'
+    condition: selection
+falsepositives:
+    - A system administrator legitimately inspecting the shadow file during an audit or a password review.
+level: high
+tags:
+    - attack.credential-access
+    - attack.t1003.008

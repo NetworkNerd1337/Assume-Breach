@@ -1,0 +1,40 @@
+# Lab 00 — victim and attacker containers.
+#
+# The Wazuh stack itself is NOT in this file: it comes from the
+# official wazuh-docker repository (tag v4.14.9), cloned in Lab 00
+# step 3. This file only defines the two lab machines, on the shared
+# external network "assumebreach" (created in step 2, and joined by
+# the Wazuh stack via wazuh-network-override.yml).
+#
+# Build context is this directory, so the Dockerfiles can COPY the
+# generated SSH keys from ./keys/ (created by generate-ssh-key.sh).
+
+services:
+  victim:
+    build:
+      context: .
+      dockerfile: victim/Dockerfile
+    container_name: victim
+    hostname: victim
+    # Systemd as PID 1 needs privileged mode and the cgroup filesystem.
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - assumebreach
+    # The Wazuh agent inside needs the manager by name; Docker DNS
+    # resolves wazuh.manager on the shared network.
+
+  attacker:
+    build:
+      context: .
+      dockerfile: attacker/Dockerfile
+    container_name: attacker
+    hostname: attacker
+    networks:
+      - assumebreach
+
+networks:
+  assumebreach:
+    name: assumebreach
+    external: true

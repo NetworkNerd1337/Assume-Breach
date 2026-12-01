@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Custom rules for the Assume Breach labs (Lab 04).
+     Custom rules live here, in /var/ossec/etc/rules/local_rules.xml on the
+     manager — never in /var/ossec/ruleset/, which is overwritten on
+     upgrade. Custom rule IDs start at 100000.
+     Deploy: docker cp this file into the manager, then restart it:
+       docker cp wazuh/local_rules.xml wazuh.manager:/var/ossec/etc/rules/local_rules.xml
+       docker compose restart wazuh.manager
+     (Run the docker compose command from wazuh-docker/single-node/.) -->
+<group name="local,syslog,sshd,">
+  <!-- Tuned SSH brute force: 5 invalid-user failures from the same
+       source in 5 minutes. The built-in rule 5712 does the same at
+       8 failures in 2 minutes; this is the lower-threshold version
+       the Sigma correlation in
+       rules/sigma-multiple-failed-ssh-logins.yml describes. -->
+  <rule id="100001" level="10" frequency="5" timeframe="300">
+    <if_sid>5710</if_sid>
+    <same_srcip />
+    <description>Custom: 5 failed SSH logins (invalid user) from the same source in 5 minutes.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- New systemd service unit: fires when file integrity monitoring
+       reports a new file under /etc/systemd/system/. Child of the
+       built-in FIM rule 554 (file added to the system). Native
+       equivalent of the Sigma rule
+       rules/sigma-new-systemd-service.yml. -->
+  <rule id="100002" level="12">
+    <if_sid>554</if_sid>
+    <match>/etc/systemd/system/</match>
+    <description>Custom: new systemd service unit created.</description>
+    <mitre>
+      <id>T1543.002</id>
+    </mitre>
+    <group>syscheck,</group>
+  </rule>
+</group>

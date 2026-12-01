@@ -1,0 +1,37 @@
+# Sigma rule template — copy this file to start a new rule.
+#
+# How to use it:
+#   1. Copy it to a new file in this directory, named after the
+#      detection (sigma-<what-it-detects>.yml).
+#   2. Give it a fresh UUID:  python3 -c "import uuid; print(uuid.uuid4())"
+#   3. Make the detection specific: a rule that matches everything is
+#      a rule that alerts on everything. Narrow the selection until
+#      the only matches are the thing you care about.
+#   4. Run `sigma check` on it before you trust it, then test it
+#      against the sample logs with tools/rule_tester.py.
+#
+# This template is itself a valid rule: it detects any sudo command
+# run as root. It is deliberately broad — that is why it ships at
+# level low, and why you should narrow it before deploying it.
+
+title: Sudo Command Executed
+id: bd67d2fd-fb6d-4233-bf60-4eb4823c7642
+status: test
+description: Detects any sudo invocation that runs a command as root on a Linux host. Broad by design — use it as a starting point and narrow the selection to the command you care about (see sigma-sudo-command-executed.yml for a narrowed version of this same idea).
+author: Ryan Thomas Huff
+date: 2026/12/01
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+logsource:
+    product: linux
+    service: auth
+detection:
+    selection:
+        full_log|contains: 'COMMAND='
+    condition: selection
+falsepositives:
+    - Any legitimate administrator work done with sudo, which is most of it.
+level: low
+tags:
+    - attack.execution
+    - attack.t1059.004

@@ -1,0 +1,21 @@
+Dec  1 08:14:22 victim sshd[4123]: Failed password for analyst from 10.20.0.5 port 51234 ssh2
+Dec  1 08:14:25 victim sshd[4123]: Failed password for analyst from 10.20.0.5 port 51234 ssh2
+Dec  1 08:14:29 victim sshd[4124]: Failed password for analyst from 10.20.0.5 port 51235 ssh2
+Dec  1 08:14:33 victim sshd[4125]: Failed password for analyst from 10.20.0.5 port 51236 ssh2
+Dec  1 08:14:37 victim sshd[4126]: Failed password for analyst from 10.20.0.5 port 51237 ssh2
+Dec  1 08:14:41 victim sshd[4127]: Failed password for analyst from 10.20.0.5 port 51238 ssh2
+Dec  1 08:15:02 victim sshd[4130]: Accepted password for analyst from 10.20.0.5 port 51240 ssh2
+Dec  1 08:15:02 victim sshd[4130]: pam_unix(sshd:session): session opened for user analyst by (uid=0)
+Dec  1 08:16:10 victim sshd[4201]: Invalid user nosuchuser from 10.20.0.9 port 60111
+Dec  1 08:16:12 victim sshd[4202]: Invalid user nosuchuser from 10.20.0.9 port 60112
+Dec  1 08:16:15 victim sshd[4203]: Invalid user nosuchuser from 10.20.0.9 port 60113
+Dec  1 08:16:18 victim sshd[4204]: Invalid user nosuchuser from 10.20.0.9 port 60114
+Dec  1 08:16:21 victim sshd[4205]: Invalid user nosuchuser from 10.20.0.9 port 60115
+Dec  1 08:16:24 victim sshd[4206]: Invalid user nosuchuser from 10.20.0.9 port 60116
+Dec  1 08:16:27 victim sshd[4207]: Invalid user nosuchuser from 10.20.0.9 port 60117
+Dec  1 08:16:30 victim sshd[4208]: Invalid user nosuchuser from 10.20.0.9 port 60118
+Dec  1 08:17:44 victim sudo: analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec  1 08:18:05 victim systemd[1]: Started Session 12 of User analyst.
+Dec  1 08:19:31 victim sshd[4300]: Accepted publickey for analyst from 10.20.0.5 port 51300 ssh2: ED25519 SHA256:examplefingerprint
+Dec  1 08:20:12 victim sshd[4310]: Failed password for root from 10.20.0.9 port 60200 ssh2
+Dec  1 08:20:15 victim sshd[4311]: Failed password for root from 10.20.0.9 port 60201 ssh2
