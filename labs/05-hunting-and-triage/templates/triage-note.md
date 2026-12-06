@@ -24,13 +24,13 @@ One sentence, in your own words:
 ## Severity
 
 - **Rule level:**
-- **Your level:** (keep / raise / lower — and one sentence saying why)
+- **Your level:** (keep / raise / lower, and one sentence saying why)
 
 ## Decision
 
-- [ ] **Close** — explained. The explanation is written above so the
+- [ ] **Close**: explained. The explanation is written above so the
   next person does not re-investigate it.
-- [ ] **Escalate** — needs someone with more context. Handoff notes
+- [ ] **Escalate**: needs someone with more context. Handoff notes
   below.
 
 ## Handoff notes (if escalating)

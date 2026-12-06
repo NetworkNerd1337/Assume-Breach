@@ -1,14 +1,14 @@
-# Field mapping — Sigma fields to Wazuh fields
+# Field mapping: Sigma fields to Wazuh fields
 
 Sigma is backend-agnostic: a rule names fields, and the backend
 decides what those names mean in its own data. That is the whole
-point of Sigma — one rule, many backends — and it is also the part
+point of Sigma: one rule, many backends, and it is also the part
 that trips people up, because a field name that means nothing to
 your backend matches nothing.
 
 The rules in this repo are written for the lab's backend, Wazuh,
 so they use Wazuh's field names. If you point these rules at a
-different SIEM, you translate the fields first — that is what
+different SIEM, you translate the fields first; that is what
 Sigma pipelines do. The table below is the translation for this
 lab.
 
@@ -28,20 +28,20 @@ Two consequences worth understanding:
    rule.** The sudo rule matches `COMMAND=/usr/bin/cat
    /etc/shadow` inside `full_log` because there is no separate
    `Command` field in a Wazuh sudo event. If you wanted a clean
-   `Command` field, you would write a custom decoder first — that
+   `Command` field, you would write a custom decoder first; that
    is Lab 02's lesson, applied.
 2. **The same field name can mean different things on different
    backends.** `srcip` is a Wazuh name. On another backend the
    source IP might be `source.ip` or `src_ip`. The Sigma rule
    stays the same; the pipeline translates. When you run
    `sigma convert`, the backend plugin does that translation for
-   you — check its output before you trust it.
+   you: check its output before you trust it.
 
 ## Converting a rule to an OpenSearch query
 
 Wazuh's indexer is OpenSearch-based, so a Sigma rule can be
 converted to a Lucene query and run directly against the indexed
-alerts — no Wazuh rule needed. That is the fast way to test a
+alerts: no Wazuh rule needed. That is the fast way to test a
 rule's logic before deploying it as a native rule:
 
 ```bash
@@ -56,14 +56,14 @@ they do not, the query matches nothing and you will think the
 rule is broken when the conversion is.
 
 One limit, verified while building this repo: the OpenSearch
-backend **cannot convert correlation rules** — it fails with
+backend **cannot convert correlation rules**; it fails with
 "Backend does not support correlation rules." A correlation's
 deployable form, for this backend, is the hand-translated Wazuh
 frequency rule (rule 100001), not a Lucene query.
 
 ## Converting a rule to a native Wazuh rule
 
-Wazuh has no native Sigma engine and no official Sigma backend —
+Wazuh has no native Sigma engine and no official Sigma backend,
 conversion to a native rule is a hand translation, and this repo
 teaches it that way on purpose. The pattern, used in
 `wazuh/local_rules.xml`:
@@ -73,7 +73,7 @@ teaches it that way on purpose. The pattern, used in
   decoded field.
 - A Sigma `condition: selection and not filter` becomes a Wazuh
   rule with `<if_sid>` on the parent rule and a `<match>` that
-  excludes the filtered case — or, more honestly, you drop the
+  excludes the filtered case: or, put another way, you drop the
   filter from the native rule and handle the exception in triage.
 - A Sigma `correlation` (`event_count`, `timespan`, `gte`)
   becomes a Wazuh frequency rule: `<if_sid>` on the single-event

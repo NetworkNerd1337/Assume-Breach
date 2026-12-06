@@ -9,7 +9,7 @@ description: >
     same thing at a threshold of eight failures in two minutes; this
     rule is the tuned, lower-threshold version. Note: the OpenSearch
     backend cannot convert correlation rules, so this rule has no
-    Lucene form — its deployable form is the native Wazuh rule 100001
+    Lucene form: its deployable form is the native Wazuh rule 100001
     in wazuh/local_rules.xml, which is the same logic written as a
     frequency rule. Test it live in Lab 04, step 5.
 author: Ryan Thomas Huff

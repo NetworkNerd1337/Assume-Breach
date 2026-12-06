@@ -1,4 +1,4 @@
-# Lab 05 — Hunting & Triage
+# Lab 05: Hunting & Triage
 
 Threat hunting with Wazuh queries, a triage workflow, severity
 decisions, and notes an analyst can actually hand off.
@@ -9,7 +9,7 @@ decisions, and notes an analyst can actually hand off.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1.5 hours | Intermediate | Lab 04 — you have rules firing and know how they are built |
+| About 1.5 hours | Intermediate | Lab 04: you have rules firing and know how they are built |
 
 ## Hunting vs alerting
 
@@ -18,12 +18,12 @@ human asking a question across many events: "show me every login
 from an address that has never logged in before", "show me every
 process that ran from /tmp", "show me what this host did in the
 ten minutes before the alert fired". The dashboard's Discover view
-is the hunting surface — the same events, queried instead of
+is the hunting surface: the same events, queried instead of
 counted.
 
 The questions matter more than the tool. A good hunt starts with
 a hypothesis ("if someone is on this host, they will look around
-first") and ends with evidence for or against it — not with a
+first") and ends with evidence for or against it; not with a
 feeling.
 
 ## Steps
@@ -39,17 +39,17 @@ docker exec -u analyst victim pwsh -NoProfile -Command "Import-Module Invoke-Ato
 ```
 
 Now, in Discover, answer these three questions using only queries
-— no clicking on alerts:
+no clicking on alerts:
 
 1. **Which sudo commands ran on the victim in the last hour?**
    Search for `sudo` in the auth log events. You should find the
    `cat /etc/shadow` invocation from T1003.008-2.
 2. **Which hosts did the victim talk to?** Group the events by
-   `data.srcip`. One source will stand out — the address the
+   `data.srcip`. One source will stand out; the address the
    tests ran from.
 3. **What happened in the ten minutes before the sudo event?**
    Narrow the time range to the ten minutes before it. The T1082
-   discovery commands ran in that window — and if you find no
+   discovery commands ran in that window, and if you find no
    events for them, that is itself a finding: discovery is a blind
    spot (Lab 03), and you have just measured it.
 
@@ -60,12 +60,12 @@ repeatable, and a hunt that is not repeatable is not evidence.
 ### 2. Triage three alerts
 
 The dashboard will be holding alerts from Labs 01, 03, and 04.
-Pick three — one low level, one medium, one high — and triage
+Pick three: one low level, one medium, one high, and triage
 each one with the template in `templates/triage-note.md`. Copy
 the template once per alert. For each alert, decide:
 
 - **What happened?** One sentence, in your own words, from the
-  alert's fields — not from the rule's description.
+  alert's fields: not from the rule's description.
 - **Is it expected?** Who was doing it, and were they supposed to?
 - **Severity: keep, raise, or lower?** The rule's level is a
   starting point. A level-10 brute-force alert from your own lab
@@ -77,12 +77,12 @@ the template once per alert. For each alert, decide:
   person does not re-investigate it.
 
 The decision matters more than the form. An analyst who closes
-an alert without writing why has not closed it — they have hidden
+an alert without writing why has not closed it; they have hidden
 it.
 
 ### 3. Decide what "normal" looks like
 
-Open Discover and look at a quiet hour on the victim — a period
+Open Discover and look at a quiet hour on the victim; a period
 with no tests running. Write down what normal is, in five lines
 or fewer:
 
@@ -109,7 +109,7 @@ written down is the difference between "this looks odd" and
 
 - [ ] You found the sudo event from T1003.008-2 by querying, not
       by clicking an alert.
-- [ ] You can say what happened in the ten minutes before it — or
+- [ ] You can say what happened in the ten minutes before it, or
       that nothing was recorded, and why.
 - [ ] Three triage notes exist, each with a severity decision and
       an escalate-or-close call.

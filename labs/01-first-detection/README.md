@@ -1,15 +1,15 @@
-# Lab 01 — First Detection
+# Lab 01: First Detection
 
 Read your first alert, field by field, and learn what a detection
 actually is.
 
 > **Purpose:** an alert is not a wall of text. It is a structured
-> event with a rule, a severity, an agent, and a story — and reading
+> event with a rule, a severity, an agent, and a story, and reading
 > one properly is the whole job.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 45 minutes | Novice | Lab 00 — the stack is up and the victim agent is Active |
+| About 45 minutes | Novice | Lab 00: the stack is up and the victim agent is Active |
 
 ## What a detection is
 
@@ -31,10 +31,10 @@ flowchart LR
 ```
 
 Levels are a rough scale, not a verdict. Wazuh's own guidance:
-0–4 is mostly noise (successful logins, routine events), 5–9 is
-worth a look, 10–12 is a real problem, 13–15 is an attack in
+0 to 4 is mostly noise (successful logins, routine events), 5 to 9 is
+worth a look, 10 to 12 is a real problem, 13 to 15 is an attack in
 progress or a system about to fall over. You will calibrate your own
-judgement against this scale all through the labs — the number is
+judgement against this scale all through the labs; the number is
 the start of the decision, not the end of it.
 
 ## Steps
@@ -43,7 +43,7 @@ the start of the decision, not the end of it.
 
 A quiet lab produces no alerts, so make a small, harmless noise.
 On the victim, run eight failed SSH logins as a user that does not
-exist — eight attempts inside two minutes is exactly what Wazuh's
+exist: eight attempts inside two minutes is exactly what Wazuh's
 brute-force rule is counting:
 
 ```bash
@@ -61,7 +61,7 @@ Each failed login for a non-existent user fires rule 5710 ("sshd:
 Attempt to login using a non-existent user", level 5). Eight of
 them from the same source inside 120 seconds fires rule 5712
 ("sshd: brute force trying to get access to the system", level 10)
-— the threshold is 8 failures in 120 seconds, with a 60-second
+the threshold is 8 failures in 120 seconds, with a 60-second
 ignore window afterwards. If you log in as a real user instead
 (`analyst`, for example), the failures fire rule 5720 instead,
 which counts authentication failures for existing accounts. The
@@ -72,16 +72,16 @@ distinction is worth noticing: Wazuh treats "wrong user" and
 
 In the dashboard, open **Discover** (left menu, under
 **Threat hunting**) and search for the victim's hostname. Filter to
-the last 15 minutes. You should see the failed SSH events, and —
-if the rule fired — an alert with a level and a rule ID.
+the last 15 minutes. You should see the failed SSH events, and,
+if the rule fired: an alert with a level and a rule ID.
 
 Click one alert to open it. Read it slowly, field by field. The
 fields that matter most:
 
 | Field | What it tells you |
 | --- | --- |
-| `rule.level` | How severe Wazuh thinks this is (0–15) |
-| `rule.id` | Which rule fired — look it up in the Ruleset |
+| `rule.level` | How severe Wazuh thinks this is (0 to 15) |
+| `rule.id` | Which rule fired, look it up in the Ruleset |
 | `rule.description` | What the rule thinks happened, in one line |
 | `rule.groups` | The rule's categories (for example, `authentication_failed`) |
 | `agent.name` | Which machine it happened on |
@@ -104,15 +104,15 @@ builds on, a pattern to match, and a description. Note two things:
   pull a field out of the log line, the rule cannot use it. That is
   why Lab 02 is about decoders and log sources.
 
-### 4. Triage it — out loud, in writing
+### 4. Triage it, out loud, in writing
 
 An alert is not a verdict; it is a question. Write down, in a
 sentence each:
 
 1. **What happened?** (Eight failed SSH logins for a non-existent
-   user, from the victim itself, inside two minutes — rule 5712,
+   user, from the victim itself, inside two minutes, rule 5712,
    level 10.)
-2. **Is it expected?** (Yes — you just did it on purpose. In a
+2. **Is it expected?** (Yes: you just did it on purpose. In a
    real environment, three failures from an internal host at
    lunchtime is usually a mistyped password; three hundred at 3 a.m.
    is not.)
@@ -147,13 +147,13 @@ reuse for every alert in the capstone.
 
 - **No alert yet?** Rules that count events need the count. Rule
   5712 needs 8 invalid-user attempts from the same source inside
-  120 seconds — run the loop again with more iterations (ten, not
+  120 seconds: run the loop again with more iterations (ten, not
   eight) and watch again. The threshold is a tuning decision, and
   Lab 04 is where you change it.
 - **The timestamp is the manager's time, not yours.** If the
   victim's clock and the manager's clock disagree, events land in
   the wrong time bucket. Both containers use the host clock, so
-  this should not happen in the lab — but if your searches come up
+  this should not happen in the lab, but if your searches come up
   empty, widen the time range before assuming nothing fired.
 - **A level is not a verdict.** A level-10 alert for an event you
   caused on purpose is still a level-10 alert. Severity says how

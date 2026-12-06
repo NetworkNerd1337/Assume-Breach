@@ -1,4 +1,4 @@
-# Lab 00 — the victim.
+# Lab 00: the victim.
 #
 # Ubuntu 24.04 running systemd as PID 1, with a Wazuh agent, SSH,
 # sudo, and PowerShell Core with Invoke-AtomicRedTeam. This is the

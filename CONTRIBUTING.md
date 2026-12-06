@@ -1,7 +1,7 @@
 # Contributing to Assume Breach
 
 Thanks for helping make the labs better. The fastest contribution is
-a good issue — you do not need to write code to be useful here.
+a good issue: you do not need to write code to be useful here.
 
 ## Reporting a mistake
 
@@ -9,7 +9,7 @@ Something wrong, a command that failed, a confusing explanation, or a
 topic you wish was here? Open an issue on GitHub and include:
 
 1. Which lab and which step (for example, "Lab 03, step 4").
-2. The exact command you ran and the exact error you got — copy and
+2. The exact command you ran and the exact error you got, copy and
    paste, do not paraphrase.
 3. Your environment: OS, Docker version (`docker --version`),
    Wazuh version (`docker compose images`), Python version
@@ -23,23 +23,23 @@ lab directory you think you are in.
 
 Never paste credentials, tokens, private keys, account names, real
 public IP addresses, or real hostnames. The labs use only local,
-fictional machines — keep it that way. Security problems go to the
+fictional machines: keep it that way. Security problems go to the
 repository owner privately, not through a public issue.
 
 ## Contributing a fix or a lab
 
 1. Fork the repository and create a branch for your change
    (`git checkout -b fix/lab-03-typo`).
-2. Keep changes small and focused — one lab, one idea per pull request.
+2. Keep changes small and focused; one lab, one idea per pull request.
 3. Every Python file must pass. Before opening a pull request, run:
    - `python -m py_compile` on every `.py` file you touched.
-   - `python -m pytest tools/tests -q` from the repository root —
+   - `python -m pytest tools/tests -q` from the repository root,
      all tests must pass, with no Wazuh or Docker running.
    - `bash -n` on every shell script you touched.
 4. Every Sigma rule must pass `sigma check` (sigma-cli 3.1.0) and
    every Wazuh XML file must be well-formed XML.
 5. Every Atomic Red Team test ID in a lab README must exist in the
-   Atomic Red Team repository with a Linux test — link the technique
+   Atomic Red Team repository with a Linux test, link the technique
    file in the pull request.
 6. Every file a lab README references must exist at the path the
    README states.

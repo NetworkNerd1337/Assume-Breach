@@ -32,7 +32,7 @@ jobs:
           import glob, sys, yaml
           bad = []
           # The ** glob skips hidden directories, so .github needs its
-          # own pattern — otherwise the workflow files themselves are
+          # own pattern: otherwise the workflow files themselves are
           # never validated.
           patterns = ['**/*.yml', '**/*.yaml',
                       '.github/**/*.yml', '.github/**/*.yaml']

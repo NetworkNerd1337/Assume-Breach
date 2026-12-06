@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Custom rules for the Assume Breach labs (Lab 04).
      Custom rules live here, in /var/ossec/etc/rules/local_rules.xml on the
-     manager — never in /var/ossec/ruleset/, which is overwritten on
+     manager: never in /var/ossec/ruleset/, which is overwritten on
      upgrade. Custom rule IDs start at 100000.
      Deploy: docker cp this file into the manager, then restart it:
        docker cp wazuh/local_rules.xml wazuh.manager:/var/ossec/etc/rules/local_rules.xml

@@ -1,4 +1,4 @@
-# Lab 00 — victim and attacker containers.
+# Lab 00: victim and attacker containers.
 #
 # The Wazuh stack itself is NOT in this file: it comes from the
 # official wazuh-docker repository (tag v4.14.9), cloned in Lab 00

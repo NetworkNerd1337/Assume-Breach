@@ -1,4 +1,4 @@
-# Lab 00 — the attacker.
+# Lab 00: the attacker.
 #
 # A small Ubuntu container running an SSH server. It stands in for
 # the outside world in the capstone's exfiltration stage: the victim

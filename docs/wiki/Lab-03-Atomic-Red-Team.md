@@ -1,10 +1,10 @@
-# Lab 03 — Atomic Red Team
+# Lab 03: Atomic Red Team
 
 Run real attack tests against the victim, watch the alerts fire, and map each test to its MITRE ATT&CK technique.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1.5 hours | Intermediate | Lab 02 — you know what the lab collects |
+| About 1.5 hours | Intermediate | Lab 02: you know what the lab collects |
 
 ## Purpose
 
@@ -14,8 +14,8 @@ This is the lab where you become the attacker. Every test you run is a real tech
 
 - **Atomic Red Team is a library of small attack tests**, one YAML file per MITRE ATT&CK technique, run by the Invoke-AtomicRedTeam PowerShell module. The tests run under `pwsh` on Linux.
 - **The platform matters.** The victim is a Linux container, so this lab runs only the tests that list `linux` as a supported platform. Windows-only tests do not run here, and this lab does not pretend they do.
-- **Not every technique is detectable by default.** Reading system information (T1082) is something legitimate programs do all day — Wazuh may see nothing at all. That is the first lesson: discovery techniques are often invisible unless you have a specific rule for them.
-- **The visible part is the difference.** Reading `/etc/passwd` leaves no auth event; reading `/etc/shadow` with sudo does. The `cat` itself is invisible — the sudo invocation is what you see.
+- **Not every technique is detectable by default.** Reading system information (T1082) is something legitimate programs do all day. Wazuh may see nothing at all. That is the first lesson: discovery techniques are often invisible unless you have a specific rule for them.
+- **The visible part is the difference.** Reading `/etc/passwd` leaves no auth event; reading `/etc/shadow` with sudo does. The `cat` itself is invisible; the sudo invocation is what you see.
 
 ```mermaid
 flowchart LR
@@ -40,9 +40,9 @@ flowchart LR
 ## Gotchas
 
 - **Never run a test you have not read.** The cleanup commands matter as much as the attack commands: a test that leaves a file behind pollutes the next lab.
-- **Windows-only tests will fail on the victim.** Check `supported_platforms` first — it is almost certainly a Windows test. Do not force it.
+- **Windows-only tests will fail on the victim.** Check `supported_platforms` first; it is almost certainly a Windows test. Do not force it.
 - **The module must be imported first.** `Import-Module Invoke-AtomicRedTeam` in every `pwsh` invocation, or `Invoke-AtomicTest` will not be found.
 
 Full steps: [labs/03-atomic-red-team/README.md](https://github.com/NetworkNerd1337/Assume-Breach/blob/main/labs/03-atomic-red-team/README.md)
 
-**Next:** [Lab 04 — Sigma Rules](Lab-04-Sigma-Rules)
+**Next:** [Lab 04: Sigma Rules](Lab-04-Sigma-Rules)

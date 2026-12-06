@@ -6,8 +6,8 @@ One paragraph: what happened, when, and what the impact was.
 
 ## Timeline
 
-Times in UTC. Every entry needs a source — a dashboard alert, a
-log line, a command you ran — not a memory.
+Times in UTC. Every entry needs a source (a dashboard alert, a
+log line, a command you ran) not a memory.
 
 | Time (UTC) | Event | Source |
 | --- | --- | --- |

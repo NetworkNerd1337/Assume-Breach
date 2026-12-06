@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lab 00 — generate the SSH key pair the victim uses to reach the
+# Lab 00: generate the SSH key pair the victim uses to reach the
 # attacker in the capstone's exfiltration stage.
 # Writes keys/id_ed25519 and keys/id_ed25519.pub in this directory.
 # The private key never leaves your machine and is never committed:
@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 mkdir -p keys
 
 if [ -f keys/id_ed25519 ]; then
-  echo "keys/id_ed25519 already exists — leaving it alone."
+  echo "keys/id_ed25519 already exists, leaving it alone."
   echo "Delete keys/ and run this script again if you want a fresh pair."
   exit 0
 fi

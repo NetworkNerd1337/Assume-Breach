@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Deploy the Wazuh stack, build the victim and the attacker, enroll
 the agent, and prove the whole thing works.
@@ -15,15 +15,15 @@ the agent, and prove the whole thing works.
 
 Three pieces, on one Docker network called `assumebreach`:
 
-- **The Wazuh stack** — manager, indexer, dashboard, from the
+- **The Wazuh stack**: manager, indexer, dashboard, from the
   official `wazuh-docker` repository, tag `v4.14.9`. You clone it;
   this repo does not copy it, because upstream maintains it and
   your copy would go stale.
-- **The victim** — an Ubuntu 24.04 container running systemd, with
+- **The victim**: an Ubuntu 24.04 container running systemd, with
   a Wazuh agent, SSH, sudo, curl, and PowerShell Core with
   Invoke-AtomicRedTeam installed. This is the machine every later
   lab attacks and defends. Its Dockerfile is in `victim/`.
-- **The attacker** — a small Ubuntu container running an SSH
+- **The attacker**: a small Ubuntu container running an SSH
   server. It stands in for the outside world in the capstone's
   exfiltration stage. Its Dockerfile is in `attacker/`.
 
@@ -74,8 +74,8 @@ All ten must pass before you go on. The two that catch people most:
   ```
 
   On Docker Desktop (macOS or Windows), check the value inside the
-  Docker VM first — `docker run --rm alpine sysctl vm.max_map_count`
-  — and if it is below 262144, apply the setting in the Docker
+  Docker VM first: `docker run --rm alpine sysctl vm.max_map_count`
+  and if it is below 262144, apply the setting in the Docker
   Desktop VM before continuing.
 
 ### 2. Create the shared network
@@ -104,7 +104,7 @@ docker compose -f generate-indexer-certs.yml run --rm generator
 
 The stack's own compose file puts its containers on a private
 network. The victim needs to reach the manager by name, so copy
-this repo's override file into the stack directory — it attaches
+this repo's override file into the stack directory; it attaches
 all three Wazuh containers to the `assumebreach` network as well:
 
 ```bash
@@ -129,7 +129,7 @@ docker compose logs -f wazuh.manager
 ```
 
 When all three containers show healthy, open the dashboard at
-<https://localhost:443>. The default login is `admin` / `admin` —
+<https://localhost:443>. The default login is `admin` / `admin`,
 **change the password before you do anything else** (user menu, top
 right). The dashboard is self-signed, so your browser will warn you
 about the certificate; that is expected on a local lab.
@@ -145,7 +145,7 @@ bash generate-ssh-key.sh
 
 This writes `keys/id_ed25519` and `keys/id_ed25519.pub` under this
 directory. The private key never leaves your machine and is never
-committed — `keys/` is in `.gitignore`.
+committed: `keys/` is in `.gitignore`.
 
 ### 8. Build and start the victim and the attacker
 
@@ -167,7 +167,7 @@ docker exec victim systemctl is-system-running
 ```
 
 `systemctl is-system-running` should print `running` or
-`degraded` (degraded is normal in a container — a few units that
+`degraded` (degraded is normal in a container; a few units that
 need hardware will fail, and that is fine). If it prints
 `offline`, the container did not start systemd; see
 Troubleshooting in the wiki.
@@ -189,7 +189,7 @@ Then check again. The agent's first check-in can take a minute.
 ### 10. Confirm the agent is shipping logs
 
 Still in the dashboard, open **Discover** and search for the
-victim's hostname. You should see events arriving — at minimum the
+victim's hostname. You should see events arriving, at minimum the
 agent's own startup events. If the index is empty, the agent is
 connected but nothing has happened yet; Lab 01 will fix that by
 making something happen.
@@ -209,7 +209,7 @@ making something happen.
 
 ## Check your work
 
-- [ ] `bash check-env.sh` — all 10 checks PASS.
+- [ ] `bash check-env.sh`: all 10 checks PASS.
 - [ ] `docker network ls` shows `assumebreach`.
 - [ ] Dashboard reachable, password changed from the default.
 - [ ] `victim` agent is Active in Endpoint Summary.
@@ -225,7 +225,7 @@ making something happen.
   not restart the stack first.
 - **`vm.max_map_count` is the most common first-boot failure.**
   The indexer exits immediately if it is too low, and the log line
-  says so plainly — read it before changing anything else.
+  says so plainly: read it before changing anything else.
 - **The victim must be privileged.** Systemd as PID 1 needs
   `--privileged` and `/sys/fs/cgroup` mounted; the compose file
   sets both. A victim started without them will not run systemd,
@@ -239,12 +239,12 @@ making something happen.
 
 ## Stopping and starting
 
-Stop everything when you are done for the day — the stack uses
+Stop everything when you are done for the day; the stack uses
 about 8 GB of RAM while it runs:
 
 ```bash
-docker compose down        # in labs/00-setup/ — stops victim and attacker
-docker compose down        # in wazuh-docker/single-node/ — stops the stack
+docker compose down        # in labs/00-setup/ (stops victim and attacker
+docker compose down        # in wazuh-docker/single-node/) stops the stack
 ```
 
 Volumes keep the data, so starting again with `docker compose up -d`

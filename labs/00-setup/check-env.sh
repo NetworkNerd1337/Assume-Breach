@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lab 00 — check the machine before deploying the Wazuh stack.
+# Lab 00: check the machine before deploying the Wazuh stack.
 # Ten checks. Every one must PASS before you run docker compose up.
 # Usage: bash check-env.sh
 
@@ -59,7 +59,7 @@ if command -v pwsh >/dev/null 2>&1; then
     PWSH_OK=yes
   fi
 fi
-check "PowerShell Core 7+ (pwsh)" "$PWSH_OK" "install PowerShell 7 — the Atomic Red Team tests run under pwsh on Linux"
+check "PowerShell Core 7+ (pwsh)" "$PWSH_OK" "install PowerShell 7; the Atomic Red Team tests run under pwsh on Linux"
 
 # 6. RAM: at least 8 GB total
 RAM_GB=$(free -g 2>/dev/null | awk '/^Mem:/ {print $2}')
@@ -122,7 +122,7 @@ for port in 443 1514 1515 55000; do
     fi
   fi
 done
-check "Lab ports free (443, 1514, 1515, 55000)" "$PORTS_OK" "port(s)${BUSY} already in use — stop whatever owns them first"
+check "Lab ports free (443, 1514, 1515, 55000)" "$PORTS_OK" "port(s)${BUSY} already in use, stop whatever owns them first"
 
 echo
 echo "$PASS passed, $FAIL failed."

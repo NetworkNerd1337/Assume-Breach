@@ -1,15 +1,15 @@
-# Lab 02 — Logs
+# Lab 02: Logs
 
 What telemetry the lab collects, what good telemetry looks like,
 and what a blind spot looks like.
 
 > **Purpose:** a detection can only see what the logs show. If a
-> log source is missing, the attack is invisible — not because the
+> log source is missing, the attack is invisible; not because the
 > attacker was clever, but because nobody was watching.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1 hour | Novice | Lab 01 — you have read an alert |
+| About 1 hour | Novice | Lab 01: you have read an alert |
 
 ## What the lab collects
 
@@ -30,7 +30,7 @@ out of them.
 
 (One thing the lab does **not** collect by default: kernel audit
 events. The agent can read `auditd` output, but that needs the
-audit daemon installed and configured on the victim — it is not
+audit daemon installed and configured on the victim; it is not
 part of the default agent install, and the labs do not rely on
 it. If you want it later, the Wazuh documentation's auditd
 integration is the place to start.)
@@ -39,7 +39,7 @@ integration is the place to start.)
 
 ### 1. See what the agent is watching
 
-On the victim, list the log files the agent tails — they are
+On the victim, list the log files the agent tails; they are
 `<localfile>` entries in the agent's own configuration:
 
 ```bash
@@ -58,7 +58,7 @@ event in the dashboard.
 
 ### 2. Follow one line through the decoder
 
-Take one line from the auth log — a failed password line — and
+Take one line from the auth log (a failed password line) and
 find its decoder. Wazuh ships its decoders in
 `/var/ossec/ruleset/decoders/`; the SSH decoders live in
 `0310-ssh_decoders.xml`. On the manager:
@@ -69,13 +69,13 @@ docker exec wazuh.manager grep -B2 -A8 'sshd-failed' /var/ossec/ruleset/decoders
 
 A decoder is a pattern plus a list of fields to extract. For a
 failed SSH login, the decoder pulls out the username, the source
-IP, and the port — and those fields are exactly what rule 5712
+IP, and the port, and those fields are exactly what rule 5712
 counts in Lab 01. **If the decoder did not extract `srcip`, the
 brute-force rule could not count per source, and the detection
 would not exist.** Decoders are the foundation; rules are the
 house built on it.
 
-### 3. File integrity monitoring — make a file change
+### 3. File integrity monitoring, make a file change
 
 FIM is the lab's answer to "did something change on disk?" The
 victim's agent watches a small set of paths (the defaults include
@@ -86,8 +86,8 @@ a new file produces an alert at all, so check them first:
 docker exec victim grep -A15 '<syscheck>' /var/ossec/etc/ossec.conf | head -20
 ```
 
-You are looking for `<alert_new_files>yes</alert_new_files>` — new
-files only alert when that is set — and `<scan_on_start>yes</
+You are looking for `<alert_new_files>yes</alert_new_files>` (new
+files only alert when that is set) and `<scan_on_start>yes</
 scan_on_start>`. If `alert_new_files` is missing or set to `no`,
 add it to the `<syscheck>` block in the victim's
 `/var/ossec/etc/ossec.conf` and restart the agent. The rule that
@@ -100,7 +100,7 @@ docker exec victim sudo touch /etc/assume-breach-test
 ```
 
 A new file is only found when a scan runs. The default scan
-interval is 12 hours, so do not wait for it — restart the agent,
+interval is 12 hours, so do not wait for it, restart the agent,
 which triggers a scan on start:
 
 ```bash
@@ -116,7 +116,7 @@ docker exec victim sudo rm /etc/assume-breach-test
 docker exec victim systemctl restart wazuh-agent
 ```
 
-That removal is also an event — FIM records deletions, not just
+That removal is also an event. FIM records deletions, not just
 creations. In the capstone, the persistence stage creates a
 systemd unit file under `/etc/systemd/system/`; FIM is one of the
 two ways you will see it.
@@ -131,7 +131,7 @@ docker exec victim bash -c 'echo hello > /tmp/nothing-to-see-here.txt'
 
 Nothing alerts. `/tmp` is not in the FIM watch list, and writing
 a file is not, by itself, an authentication event or a system log
-line. That is a blind spot — and it is normal. No monitoring
+line. That is a blind spot, and it is normal. No monitoring
 covers everything; the question is always *which* blind spots you
 have and whether you have decided to accept them.
 
@@ -142,7 +142,7 @@ docker exec victim grep -A30 '<syscheck>' /var/ossec/etc/ossec.conf | head -40
 ```
 
 Ask yourself, for each path: if an attacker changed it, would you
-know? If the answer is no, that is a coverage decision — and Lab 04
+know? If the answer is no, that is a coverage decision, and Lab 04
 is where you start closing the gaps you care about.
 
 ### 5. Work the sample logs offline
@@ -165,7 +165,7 @@ python3 tools/loggen.py --parse fixtures/sample-auth.log
 ```
 
 `tools/loggen.py` is the same script that generated the sample
-lines — it can also generate new ones (`--generate 20`) for
+lines: it can also generate new ones (`--generate 20`) for
 practice, and `tools/rule_tester.py` evaluates a Sigma rule
 against a log file, which Lab 04 uses.
 
@@ -176,7 +176,7 @@ against a log file, which Lab 04 uses.
 - You can open a decoder on the manager and explain which fields
   it extracts from a failed SSH line.
 - A file created under `/etc` produces an FIM alert in the
-  dashboard; a file created under `/tmp` produces nothing — and
+  dashboard; a file created under `/tmp` produces nothing, and
   you can explain why.
 - `python3 tools/loggen.py --parse fixtures/sample-auth.log`
   prints a parsed summary that matches your hand analysis.
@@ -199,9 +199,9 @@ against a log file, which Lab 04 uses.
   syscheck config. If the alert does not appear, restart the agent
   (a scan runs on start) and check the setting before assuming it
   failed. Note also that new-file alerting does not work with
-  real-time monitoring — a full scan is required.
+  real-time monitoring: a full scan is required.
 - **Decoders are read-only in the shipped ruleset.** Do not edit
-  files under `/var/ossec/ruleset/` — they are overwritten on
+  files under `/var/ossec/ruleset/`, they are overwritten on
   upgrade. Custom decoders go in
   `/var/ossec/etc/decoders/local_decoder.xml`, exactly like custom
   rules go in `/var/ossec/etc/rules/local_rules.xml`.

@@ -1,11 +1,11 @@
-# Lab 00 — attach the Wazuh stack to the lab network.
+# Lab 00: attach the Wazuh stack to the lab network.
 #
 # Copy this file to wazuh-docker/single-node/docker-compose.override.yml
 # (Lab 00, step 5). It joins all three Wazuh containers to the
 # external "assumebreach" network, so the victim's Wazuh agent can
 # reach the manager by its container name, wazuh.manager.
 #
-# Do not edit the stack's own docker-compose.yml — keep changes here,
+# Do not edit the stack's own docker-compose.yml, keep changes here,
 # so a future git pull of wazuh-docker does not wipe them.
 
 services:

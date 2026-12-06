@@ -14,11 +14,11 @@ subset of Sigma this repo's rules use:
 Each log line is turned into a small set of fields before matching:
 full_log (the whole line), srcip and srcuser (extracted from SSH
 and sudo lines), and TargetFilename (absent for auth.log lines,
-which is why the systemd-service rule matches nothing here — that
+which is why the systemd-service rule matches nothing here; that
 rule needs file events, not auth lines).
 
 Correlation rules (a `correlation:` section instead of a
-`detection:` section) cannot be evaluated against a static file —
+`detection:` section) cannot be evaluated against a static file,
 they need a stream of events with timestamps. This tool refuses
 them with a clear message; test correlation rules live, in Lab 04
 step 5.
@@ -183,7 +183,7 @@ def main(argv=None):
         return 2
     if "correlation" in rule:
         print(
-            f"error: {args.rule} is a correlation rule — it counts events "
+            f"error: {args.rule} is a correlation rule; it counts events "
             "over time and cannot be evaluated against a static file. "
             "Test it live instead (Lab 04, step 5).",
             file=sys.stderr,

@@ -19,7 +19,7 @@ Two sentences. No blame, no jargon.
 ## Changes
 
 At least one concrete change. Each change names an owner and a
-date, or it is not a change — it is a wish.
+date, or it is not a change; it is a wish.
 
 | Change | Owner | Due |
 | --- | --- | --- |
