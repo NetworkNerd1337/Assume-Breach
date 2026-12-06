@@ -19,7 +19,7 @@ That means the wiki is a mirror. **Never edit pages in the wiki editor**; the ne
 1. Checks out the repository.
 2. Clones the wiki's git repository (`.wiki.git`) with `GITHUB_TOKEN`.
 3. Syncs `docs/wiki/` into the clone with `rsync -a --delete --exclude='.git'`.
-4. Commits as `github-actions[bot]` only when something changed, and pushes.
+4. Commits as Ryan Thomas Huff only when something changed, and pushes.
 
 ## First run
 
