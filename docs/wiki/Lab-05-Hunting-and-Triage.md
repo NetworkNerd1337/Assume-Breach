@@ -2,15 +2,11 @@
 
 Threat hunting with Wazuh queries, a triage workflow, severity decisions, and notes an analyst can actually hand off.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1.5 hours | Intermediate | Lab 04: you have rules firing and know how they are built |
+Alerts come to you. Hunting is you going to them, and that's the gap between watching a dashboard and working an investigation.
 
-## Purpose
+About 1.5 hours, intermediate level, after Lab 04 (you have rules firing and know how they're built).
 
-Alerts come to you. Hunting is going to them. This lab is the difference between watching a dashboard and working an investigation.
-
-## Concepts
+## The concepts
 
 - **An alert is a rule's opinion about one event.** Hunting is a human asking a question across many events: "show me every login from an address that has never logged in before", "what did this host do in the ten minutes before the alert fired".
 - **A good hunt starts with a hypothesis** and ends with evidence for or against it; not with a feeling. Write down the query you used and the number of events it returned; a hunt without a written query is not repeatable, and a hunt that is not repeatable is not evidence.
@@ -25,7 +21,7 @@ Alerts come to you. Hunting is going to them. This lab is the difference between
 - Three triage notes exist, each with a severity decision and an escalate-or-close call.
 - Your baseline fits on one screen and names numbers, not feelings.
 
-## Gotchas
+## Common snags
 
 - **The dashboard's time range is the most common mistake.** If a query returns nothing, widen the time range before assuming the event is not there.
 - **Grouping by a field that does not exist returns nothing.** `data.srcip` exists on SSH events; it does not exist on FIM events.

@@ -1,15 +1,10 @@
 # Lab 05: Hunting & Triage
 
-Threat hunting with Wazuh queries, a triage workflow, severity
-decisions, and notes an analyst can actually hand off.
+Threat hunting with Wazuh queries, a triage workflow, severity decisions, and notes an analyst can actually hand off.
 
-> **Purpose:** alerts come to you. Hunting is going to them. This
-> lab is the difference between watching a dashboard and working
-> an investigation.
+Alerts come to you. Hunting is you going to them, and that's the gap between watching a dashboard and working an investigation.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1.5 hours | Intermediate | Lab 04: you have rules firing and know how they are built |
+About 1.5 hours, intermediate level, after Lab 04 (you have rules firing and know how they're built).
 
 ## Hunting vs alerting
 
@@ -97,7 +92,7 @@ deviation that turned out to be normal. A baseline you have
 written down is the difference between "this looks odd" and
 "this is odd, and here is the number that proves it".
 
-## Expected output
+## What you should see
 
 - Three answered hunt questions, each with the query used and the
   event count it returned.
@@ -105,7 +100,7 @@ written down is the difference between "this looks odd" and
   escalate-or-close decision.
 - A five-line baseline for the victim, written down.
 
-## Check your work
+## Before you move on
 
 - [ ] You found the sudo event from T1003.008-2 by querying, not
       by clicking an alert.

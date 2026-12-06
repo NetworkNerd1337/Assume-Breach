@@ -1,15 +1,10 @@
 # Lab 00: Setup
 
-Deploy the Wazuh stack, build the victim and the attacker, enroll
-the agent, and prove the whole thing works.
+Deploy the Wazuh stack, build the victim and the attacker, enroll the agent, and prove the whole thing works.
 
-> **Purpose:** nothing in this repo works without the stack, so the
-> first lab is the stack. By the end of it you have a SIEM watching
-> a machine you own, and you can see the agent reporting in.
+Nothing in this repo works without the stack, so it comes first. When you finish you have a SIEM watching a machine you own, and you can see the agent reporting in.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Docker, 8 GB of free RAM, 50 GB of free disk |
+Plan on about an hour. You need Docker, 8 GB of free RAM and 50 GB of free disk.
 
 ## What you are building
 
@@ -218,7 +213,7 @@ making something happen.
 - [ ] `docker exec -u analyst victim ls ~/AtomicRedTeam/atomics/T1082` lists the
       T1082 atomic test folder (the definitions downloaded at build).
 
-## Gotchas
+## Common snags
 
 - **The indexer is the slow starter.** If the dashboard shows a
   connection error on first load, wait two minutes and reload. Do

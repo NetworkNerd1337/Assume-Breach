@@ -1,15 +1,10 @@
 # Lab 01: First Detection
 
-Read your first alert, field by field, and learn what a detection
-actually is.
+Read your first alert, field by field, and learn what a detection actually is.
 
-> **Purpose:** an alert is not a wall of text. It is a structured
-> event with a rule, a severity, an agent, and a story, and reading
-> one properly is the whole job.
+An alert isn't a wall of text. It's a structured event with a rule, a severity, an agent and a story, and reading one properly is most of the job.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 00: the stack is up and the victim agent is Active |
+About 45 minutes, novice level. Lab 00 should be done: the stack is up and the victim agent shows as Active.
 
 ## What a detection is
 
@@ -133,7 +128,7 @@ reuse for every alert in the capstone.
 - You can open a rule in the Ruleset and explain, in your own
   words, what pattern it matches and why it fired.
 
-## Check your work
+## How to tell you're done
 
 - [ ] You can find the failed logins in Discover by searching the
       victim's hostname.
@@ -143,7 +138,7 @@ reuse for every alert in the capstone.
       matches.
 - [ ] You wrote a three-sentence triage note for the alert.
 
-## Gotchas
+## Things that bite
 
 - **No alert yet?** Rules that count events need the count. Rule
   5712 needs 8 invalid-user attempts from the same source inside

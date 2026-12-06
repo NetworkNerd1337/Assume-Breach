@@ -1,17 +1,10 @@
 # Lab 04: Sigma Rules
 
-Write a Sigma rule from scratch, convert it for Wazuh, deploy it,
-and tune it: and learn the difference between a rule that fires
-and a rule you can trust.
+Write a Sigma rule from scratch, convert it for Wazuh, deploy it, and tune it. You'll also learn the difference between a rule that fires and a rule you can trust.
 
-> **Purpose:** this is the lab where you stop consuming detections
-> and start writing them. A detection is a hypothesis about what an
-> attack looks like, written down precisely enough for a machine to
-> test it.
+Up to now you've been consuming detections. Here you start writing them. A detection is a hypothesis about what an attack looks like, written down precisely enough for a machine to test it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 2 hours | Intermediate | Lab 03: you have run attacks and seen what Wazuh missed |
+About 2 hours, intermediate level. Lab 03 should be done, so you've run attacks and seen what Wazuh missed.
 
 ## What Sigma is
 
@@ -205,7 +198,7 @@ you can do all three in under five minutes.
 - `sigma check rules/` passes on all five shipped rules and on
   your new rule.
 - `tools/rule_tester.py` reports matches for the sudo rule against
-  the sample auth log: and you can say which lines matched and why.
+  the sample auth log, and you can say which lines matched and why.
 - The dashboard shows an alert from rule 100001 after five failed
   logins, and you can explain why rule 5712 did not fire.
 - Your new rule exists, validates, and has its false positives
@@ -220,9 +213,9 @@ you can do all three in under five minutes.
       `/etc/shadow` line in the sample log.
 - [ ] Rule 100001 fired in the dashboard after five failed logins.
 - [ ] You changed a threshold, redeployed, and observed the
-      difference: then changed it back.
+      difference, then changed it back.
 
-## Gotchas
+## Things that bite
 
 - **Correlation rules do not convert with this backend.** The
   OpenSearch backend fails on correlation rules with "Backend does
@@ -239,5 +232,5 @@ you can do all three in under five minutes.
 - **The manager reads rules at startup.** Editing
   `local_rules.xml` on the manager does nothing until the manager
   restarts. If your rule does not fire, check whether you
-  restarted: and check the manager log for a ruleset error, which
+  restarted, and check the manager log for a ruleset error, which
   means the XML did not parse.

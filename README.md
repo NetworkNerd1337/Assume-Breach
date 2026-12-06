@@ -27,7 +27,7 @@ This is one of six labs in the [Cloud Ops Series](https://ryanthomashuff.com/lea
 
 You do not need a cloud account, a server, or any hardware beyond a
 laptop. You need a laptop with enough memory to run a SIEM, see the
-limit below: and an internet connection for the one-time
+limit below, and an internet connection for the one-time
 downloads.
 
 ## How it fits together
@@ -63,7 +63,7 @@ defended:
 | [Capstone](labs/capstone/README.md) | A six-stage breach, end to end | Everything, under pressure |
 
 Each lab is self-contained: its own README, its own files, and a
-"Check your work" section so you know when you are done.
+a closing check so you know when you are done.
 
 ## Prerequisites
 

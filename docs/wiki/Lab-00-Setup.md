@@ -2,13 +2,9 @@
 
 Deploy the Wazuh stack, build the victim and the attacker, enroll the agent, and prove the whole thing works.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Docker, 8 GB of free RAM, 50 GB of free disk |
+Nothing in this repo works without the stack, so it comes first. When you finish you have a SIEM watching a machine you own, and you can see the agent reporting in.
 
-## Purpose
-
-Nothing in this repo works without the stack, so the first lab is the stack. By the end of it you have a SIEM watching a machine you own, and you can see the agent reporting in.
+Plan on about an hour. You need Docker, 8 GB of free RAM and 50 GB of free disk.
 
 ## Concepts
 

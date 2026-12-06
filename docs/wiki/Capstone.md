@@ -2,13 +2,9 @@
 
 A six-stage breach, end to end: detect each stage, run the IR playbook, and write the incident report and postmortem.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 3 hours | Intermediate | Labs 00 to 06; the stack, the rules, the playbook |
+It's everything in this repo in one exercise. You're the attacker and the defender, the breach is real, and the clock is running.
 
-## Purpose
-
-Everything in this repo, in one exercise. You are the attacker and the defender, the breach is real, and the clock is running.
+About 3 hours, intermediate level. Finish Labs 00 to 06 first: the stack, the rules, the playbook.
 
 ## The attack chain
 
@@ -23,13 +19,13 @@ Everything in this repo, in one exercise. You are the attacker and the defender,
 
 Run the stages one at a time, and after each stage, stop and do the defender's job: find the evidence in the dashboard, write a triage note for it, and update your timeline. Do not run all six stages and then look; that is not how an incident works.
 
-## Concepts
+## Ideas to hold onto
 
 - **The gaps are the point.** Stages 1 and 5 are designed to be nearly invisible. If your detection table claims you detected them with a rule that does not exist, you have not detected them; you have invented a detection.
 - **Stage 4 is the moment the incident becomes real**, because the attacker now survives a reboot. That is when you contain.
 - **The postmortem should close a gap.** At least one of its concrete changes should close a gap you found in stage 1 or stage 5: the stages you could not see.
 
-## Checkpoints
+## Self-check
 
 - Every stage has a row in the detection table, including the ones with no detection.
 - Rule 100002 fired for stage 4, and you can point to the alert.
@@ -38,7 +34,7 @@ Run the stages one at a time, and after each stage, stop and do the defender's j
 - The agent is Active again after recovery, with no new persistence alerts in ten minutes.
 - The incident report covers all six stages, and the postmortem names two concrete changes, one closing a gap.
 
-## Gotchas
+## Things that bite
 
 - **Do not run the stages back to back.** The exercise is detecting each stage as it happens.
 - **Stage 6 needs the SSH key.** If `scp` fails with a permission error, check `~/.ssh/id_ed25519` inside the victim.

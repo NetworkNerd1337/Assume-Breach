@@ -2,15 +2,11 @@
 
 Run real attack tests against the victim, watch the alerts fire, and map each test to its MITRE ATT&CK technique.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1.5 hours | Intermediate | Lab 02: you know what the lab collects |
+This is the lab where you become the attacker. Every test is a real technique from MITRE ATT&CK, and every one leaves evidence in Wazuh. Your job is to see both sides of the same event.
 
-## Purpose
+About 1.5 hours, intermediate level. You should know what the lab collects (Lab 02).
 
-This is the lab where you become the attacker. Every test you run is a real technique from MITRE ATT&CK, and every one of them leaves evidence in Wazuh. Your job is to see both sides of the same event.
-
-## Concepts
+## The concepts
 
 - **Atomic Red Team is a library of small attack tests**, one YAML file per MITRE ATT&CK technique, run by the Invoke-AtomicRedTeam PowerShell module. The tests run under `pwsh` on Linux.
 - **The platform matters.** The victim is a Linux container, so this lab runs only the tests that list `linux` as a supported platform. Windows-only tests do not run here, and this lab does not pretend they do.
@@ -30,14 +26,14 @@ flowchart LR
     CLEAN --> READ
 ```
 
-## Checkpoints
+## Self-check
 
 - T1082-1, T1059.004-1, T1059.004-2, T1016-1, T1057-1, T1003.008-1, and T1003.008-2 all ran.
 - You can find the sudo event from T1003.008-2 in the dashboard.
 - Your coverage table lists at least one technique Wazuh did not detect, with the reason why.
 - `/tmp/T1082.txt`, `/tmp/T1003.008.txt`, and `/tmp/loot.txt` are gone after cleanup.
 
-## Gotchas
+## Where people trip
 
 - **Never run a test you have not read.** The cleanup commands matter as much as the attack commands: a test that leaves a file behind pollutes the next lab.
 - **Windows-only tests will fail on the victim.** Check `supported_platforms` first; it is almost certainly a Windows test. Do not force it.

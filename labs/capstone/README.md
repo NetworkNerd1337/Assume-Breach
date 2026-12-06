@@ -1,15 +1,10 @@
 # Capstone: A Full Breach, End to End
 
-Detect a six-stage attack, run the incident response playbook,
-and write the incident report and postmortem.
+Detect a six-stage attack, run the incident response playbook, and write the incident report and postmortem.
 
-> **Purpose:** everything in this repo, in one exercise. You are
-> the attacker and the defender, the breach is real, and the clock
-> is running.
+It's everything in this repo in one exercise. You're the attacker and the defender, the breach is real, and the clock is running.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 3 hours | Intermediate | Labs 00 to 06; the stack, the rules, the playbook |
+About 3 hours, intermediate level. Finish Labs 00 to 06 first: the stack, the rules, the playbook.
 
 ## The scenario
 
@@ -141,7 +136,7 @@ and the changes. The postmortem should name at least two
 concrete changes, and at least one of them should close a gap
 you found in stage 1 or stage 5: the stages you could not see.
 
-## Expected output
+## Sample output
 
 - A completed detection table for all six stages, including the
   stages you could not detect and why.
@@ -151,7 +146,7 @@ you found in stage 1 or stage 5: the stages you could not see.
 - A completed postmortem naming at least two concrete changes,
   one of which closes a detection gap from stage 1 or stage 5.
 
-## Check your work
+## Before you move on
 
 - [ ] Every stage has a row in the detection table, including the
       ones with no detection.
@@ -165,7 +160,7 @@ you found in stage 1 or stage 5: the stages you could not see.
 - [ ] The incident report covers all six stages, and the
       postmortem names two concrete changes, one closing a gap.
 
-## Gotchas
+## Things that bite
 
 - **Do not run the stages back to back.** The exercise is
   detecting each stage as it happens. Running all six at once
@@ -181,4 +176,4 @@ you found in stage 1 or stage 5: the stages you could not see.
 - **The attacker container is evidence, not a toy.** In a real
   incident the stolen file would be preserved for the
   investigation. In the lab, note it in the report, then remove
-  it: and say in the report that you removed it.
+  it, and say in the report that you removed it.

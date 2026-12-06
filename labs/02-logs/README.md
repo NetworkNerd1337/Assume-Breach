@@ -1,15 +1,10 @@
 # Lab 02: Logs
 
-What telemetry the lab collects, what good telemetry looks like,
-and what a blind spot looks like.
+What telemetry the lab collects, what good telemetry looks like, and what a blind spot looks like.
 
-> **Purpose:** a detection can only see what the logs show. If a
-> log source is missing, the attack is invisible; not because the
-> attacker was clever, but because nobody was watching.
+A detection only sees what the logs show. If a log source is missing, the attack is invisible, and not because the attacker was clever. Nobody was watching.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 01: you have read an alert |
+About an hour, novice level, after Lab 01 (you've read an alert).
 
 ## What the lab collects
 
@@ -169,7 +164,7 @@ lines: it can also generate new ones (`--generate 20`) for
 practice, and `tools/rule_tester.py` evaluates a Sigma rule
 against a log file, which Lab 04 uses.
 
-## Expected output
+## What you should see
 
 - You can list the four telemetry sources on the victim and say
   what question each one answers.
@@ -181,7 +176,7 @@ against a log file, which Lab 04 uses.
 - `python3 tools/loggen.py --parse fixtures/sample-auth.log`
   prints a parsed summary that matches your hand analysis.
 
-## Check your work
+## Verify it
 
 - [ ] You can name the four telemetry sources and what each covers.
 - [ ] You found the `sshd-failed` decoder and can say which fields
@@ -191,7 +186,7 @@ against a log file, which Lab 04 uses.
       watch list would need to change to see it.
 - [ ] The offline parse matches your hand analysis of the sample log.
 
-## Gotchas
+## Watch out for
 
 - **FIM is not instant, and new files do not alert by default.**
   The default scan interval is 12 hours, and new-file alerting

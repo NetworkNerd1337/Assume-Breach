@@ -1,16 +1,10 @@
 # Lab 03: Atomic Red Team
 
-Run real attack tests against the victim, watch the alerts fire,
-and map each test to its MITRE ATT&CK technique.
+Run real attack tests against the victim, watch the alerts fire, and map each test to its MITRE ATT&CK technique.
 
-> **Purpose:** this is the lab where you become the attacker. Every
-> test you run is a real technique from MITRE ATT&CK, and every one
-> of them leaves evidence in Wazuh. Your job is to see both sides
-> of the same event.
+This is the lab where you become the attacker. Every test is a real technique from MITRE ATT&CK, and every one leaves evidence in Wazuh. Your job is to see both sides of the same event.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1.5 hours | Intermediate | Lab 02: you know what the lab collects |
+About 1.5 hours, intermediate level. You should know what the lab collects (Lab 02).
 
 ## What Atomic Red Team is
 
@@ -174,7 +168,7 @@ The `ls` should report that the files do not exist. If a file
 remains, remove it by hand; a leftover test artefact is a false
 positive waiting to happen in the next lab.
 
-## Expected output
+## What you should see
 
 - All seven tests ran without errors under `pwsh` on the victim.
 - The dashboard shows events for the sudo invocation (T1003.008-2)
@@ -183,7 +177,7 @@ positive waiting to happen in the next lab.
   ones Wazuh did not see.
 - The cleanup step removed every artefact the tests created.
 
-## Check your work
+## Before you move on
 
 - [ ] You read a test YAML file before running it, and can say what
       its cleanup command does.

@@ -2,13 +2,9 @@
 
 Read your first alert, field by field, and learn what a detection actually is.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 00: the stack is up and the victim agent is Active |
+An alert isn't a wall of text. It's a structured event with a rule, a severity, an agent and a story, and reading one properly is most of the job.
 
-## Purpose
-
-An alert is not a wall of text. It is a structured event with a rule, a severity, an agent, and a story, and reading one properly is the whole job.
+About 45 minutes, novice level. Lab 00 should be done: the stack is up and the victim agent shows as Active.
 
 ## Concepts
 
@@ -17,14 +13,14 @@ An alert is not a wall of text. It is a structured event with a rule, a severity
 - **Rules build on each other.** The brute-force rule does not look for one failure; it counts failures and fires when the count passes a threshold. Rule 5712 fires on 8 invalid-user attempts in 120 seconds from the same source (level 10). The counting is the detection.
 - **A level is not a verdict.** A level-10 alert for an event you caused on purpose is still a level-10 alert. Severity says how the rule feels about the pattern; triage says whether it matters here.
 
-## Checkpoints
+## Self-check
 
 - You can find the failed logins in Discover by searching the victim's hostname.
 - You can open one alert and name its rule ID, level, description, source IP, and source user without scrolling.
 - You can open that rule in the Ruleset and explain what it matches.
 - You wrote a three-sentence triage note for the alert.
 
-## Gotchas
+## Where people trip
 
 - **No alert yet?** Rule 5712 needs 8 invalid-user attempts from the same source inside 120 seconds. Run the loop again with more iterations and watch again.
 - **The timestamp is the manager's time, not yours.** If your searches come up empty, widen the time range before assuming nothing fired.

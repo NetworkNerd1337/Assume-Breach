@@ -2,13 +2,9 @@
 
 Write a Sigma rule from scratch, convert it for Wazuh, deploy it, and tune it, and learn the difference between a rule that fires and a rule you can trust.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 2 hours | Intermediate | Lab 03: you have run attacks and seen what Wazuh missed |
+Up to now you've been consuming detections. Here you start writing them. A detection is a hypothesis about what an attack looks like, written down precisely enough for a machine to test it.
 
-## Purpose
-
-This is the lab where you stop consuming detections and start writing them. A detection is a hypothesis about what an attack looks like, written down precisely enough for a machine to test it.
+About 2 hours, intermediate level. Lab 03 should be done, so you've run attacks and seen what Wazuh missed.
 
 ## Concepts
 
@@ -29,14 +25,14 @@ flowchart LR
     XML --> TUNE[Change the threshold, redeploy, observe]:::code
 ```
 
-## Checkpoints
+## Quick checks
 
 - `sigma check` passes on all five shipped rules and on your new rule.
 - The rule tester reports the sudo rule matching the `/etc/shadow` line in the sample log.
 - Rule 100001 fired in the dashboard after five failed logins, and you can explain why rule 5712 did not.
 - You changed a threshold, redeployed, and observed the difference; then changed it back.
 
-## Gotchas
+## Watch out for
 
 - **Wazuh has no OR.** A Sigma rule with `condition: selection_a or selection_b` becomes two Wazuh rules. Do not try to force it into one.
 - **One `<regex>` per Wazuh rule.** Two patterns means two rules, or a `<match>` for the simpler one.

@@ -1,15 +1,10 @@
 # Lab 06: Incident Response
 
-The IR playbook: contain, eradicate, recover, lessons learned,
-and writing the incident report.
+The IR playbook: contain, eradicate, recover, lessons learned, and writing the incident report.
 
-> **Purpose:** detection tells you something happened. Response is
-> what you do about it. This lab is the part most people skip, and
-> the part that matters most when it is real.
+Detection tells you something happened. Response is what you do about it. Most people skip this part, and it's the part that matters most when the incident is real.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 2 hours | Intermediate | Lab 05: you can hunt and triage |
+About 2 hours, intermediate level. You need to be able to hunt and triage (Lab 05).
 
 ## The playbook
 
@@ -51,7 +46,7 @@ systemd, and why a plain container would not work for this test.
 
 Treat it as a real incident. From this point on, you are the
 responder, not the attacker. The test's cleanup command is your
-eradication step: but do not run it yet.
+eradication step, but do not run it yet.
 
 ### 2. Contain
 
@@ -133,7 +128,7 @@ record of what changes because of it. The postmortem should name
 at least one concrete change: a rule to write, a watch list to
 extend, a step in the playbook to fix.
 
-## Expected output
+## Sample output
 
 - The dashboard shows the FIM alert and the rule 100002 alert for
   the new systemd service.
@@ -144,7 +139,7 @@ extend, a step in the playbook to fix.
   persistence alerts.
 - A completed incident report and a completed postmortem.
 
-## Check your work
+## Verify it
 
 - [ ] You can point to the two alerts (554 and 100002) for the
       persistence test.
@@ -156,7 +151,7 @@ extend, a step in the playbook to fix.
 - [ ] The incident report and postmortem are filled in, and the
       postmortem names at least one concrete change.
 
-## Gotchas
+## Things that bite
 
 - **Do not clean up before you contain.** Running the test's
   cleanup command while the host is still connected destroys the
@@ -164,7 +159,7 @@ extend, a step in the playbook to fix.
   persistence. Contain first.
 - **Isolation cuts off your own visibility.** The agent stops
   reporting the moment you disconnect the network. That is
-  expected: and it is why the detection is confirmed first.
+  expected, and it is why the detection is confirmed first.
 - **A service that is stopped but not disabled will come back.**
   The cleanup command stops, disables, *and* removes the unit.
   If you remove the file by hand without disabling the service,
