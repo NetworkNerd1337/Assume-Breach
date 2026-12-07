@@ -51,6 +51,14 @@ flowchart LR
 
 See [The Reference Environment](The-Reference-Environment) for the lab itself: its pieces, its log flow, and what "healthy" looks like.
 
+## Answers
+
+**Spoiler warning.** This repo has no answer key, so there is no file to avoid. The finished Sigma rules sit in `labs/04-sigma-rules/rules/` and the lab has you read them, and the capstone README walks the attack chain and shows sample output to check yourself against.
+
+Reading ahead in a lab's README can still give away its steps, so work through the labs in order.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Cloud Ops Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
